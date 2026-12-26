@@ -7,45 +7,76 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>dmtool</title>
   </head>
-  <script src="dmt.js"></script>
-  <body>
-    
+  <body id="ld">
     <div id="page1" class="active">
       <form id="one">
         <div id="idt">デッキ名</div><input type="text" id="decks"><br>
         <div id="idt">持ち主</div><input type="text" id="names"><br><br>
-        <input type="button" id='ent' onclick=entry() value="登録"><br><br>
+        <input type="button" id='ent' value="登録"><br><br>
       </form>
-      SOUND:<input type="checkbox" id="sound" checked="1">
+      SOUND:<input type="checkbox" id="sound" checked="1">　<input type="button" id="se" onclick="se()" value="test"><br>
+      <div id="vl">Volume:<input type="range" min="0" max="0.5" step="0.05" onchange="volume2()" id="vol2" value="0.15"></div>
       <form id="pls">
         <div>プレイヤー1</div><input type="text" id="pl1"><br>
         <div>プレイヤー2</div><input type="text" id="pl2"><br>
-        <input type="button" id = "gt" value="対戦開始" onclick=battle()>
+        <input type="button" id = "gt" value="対戦開始" onclick=battle()><br>
+        <input type="button" id = "op" value="ソロ抽選" onclick=onePick()><br>
+        <input type="button" id = "sk" value="先攻/後攻抽選" onclick=sFirst()>
       </form>
-      <div id="sel">
-        <div id="tab1" onclick=chg(0) class="on">デッキリスト</div>
+      <div id="tabs">
+        <div id="tab1" onclick=chg(0) class="on">デッキ<br>リスト</div>
         <div id="tab2" onclick=chg(1) class="off">ログ</div>
         <div id="tab3" onclick=chg(2) class="off">BGM</div>
+        <div id="tab4" onclick=chg(3) class="off">データ<br>管理</div>
+      </div>
+      <div id="sel">
           <div id = sc class="active">
             <fieldset id="list" class="hide">
             </fieldset>
           </div>
-          <div id="log" class="hide">
+          <div id="conf" class="hide">
+            <fieldset id="stng">
+              <table border="2" id="tb2">
+                <tr>
+                  <td></td>
+                  <td>抽選1</td>
+                  <td>適用</td>
+                  <td>抽選2</td>
+                  <td>適用</td>
+                </tr>
+                <tr>
+                  <td>持ち主</td>
+                  <td><input type="text" id="sName1"></td>
+                  <td><input type="checkbox" id="sChk1"></td>
+                  <td><input type="text" id="sName2"></td>
+                  <td><input type="checkbox" id="sChk2"></td>
+                </tr>
+              </table>
+            </fieldset>
 
           </div>
           
-          <div id="music" class="hide">        
+          <div id="music" class="hide">
             <div>　BGM(borrowing the works of ucchii0)</div>
+            Volume:<input type="range" min="0" max="0.5" step="0.05" onchange="volume()" id="vol" value="0.15">
             <div>♪Logic_Magic</div>
-            　<audio controls src="music/Logic_Magic.wav" id = "m1"></audio><br>
+            　<audio controls preload="auto" src="music/Logic_Magic.wav" id = "msc1" loop></audio><br>
             <div>♪Struggle_Long</div>
-            　<audio controls src="music/Struggle_Long.mp3" id = "m2"></audio><br>
+            　<audio controls preload="auto" src="music/Struggle_Long.mp3" id = "msc2" loop></audio><br>
             <div>♪Tales_of_the_Shining_Forest_-Short-</div>
-            　<audio controls src="music/Tales_of_the_Shining_Forest_-Short-.wav" id = "m3"></audio><br>
+            　<audio controls preload="auto" src="music/Tales_of_the_Shining_Forest_-Short-.wav" id = "msc3" loop></audio><br>
             <div>♪君はもう_君じゃない</div>
-            　<audio controls src="music/君はもう_君じゃない_.wav" id = "m4"></audio><br>
+            　<audio controls src="music/君はもう_君じゃない_.wav" id = "msc4" loop></audio><br>
+          </div>
+          <div id="data" class="hide">
+            <textarea id="pass"></textarea><br><br>
+            <input type="button" id="copy" value="コピー" onclick="copy()">
+            <input type="button" id="crs" value="削除" onclick="crs()"><br><br>
+            <input type="button" id="inport" value="インポート" onclick="inports()">
+            <input type="button" id="export" value="エクスポート" onclick="exp()">
           </div>
         </div>
+        <div id="space"></div>
       </div>
     </div>
     <div id="page2" class="hide">
@@ -54,13 +85,15 @@
         <img src="img/haikei2.gif" id="den" class="hide">
       </div>
       <div id="card" class="hide">
-        <div id="boxs" class="hide"><span id="box1" class="hide"></span><span id="box2" class="hide"></span></div>
+        <div id="boxs" class="hide"><span id="box1" class="hide"><span id="first1" class="hide"></span></span><span id="box2" class="hide"><span id="first2" class="hide"></span></span></div>
         <div id="user" class="hide"><span id="u1">user1</span><span id="u2">user2</span></div>
         <div id="deck" class="hide"><span id="d1" class="hide">deck1</span><span id="d2" class="hide"></span></div>
         <div id="cr" class="hide"><span id="c1" class="hide">bd1</span><span id="c2" class="hide">bd2</span></div>
         <div id="vss" class="hide"><div id="vs" class="hide"> - VS - </div></div>
       </div>
       <div id="return" class="hide" onclick=reset()>return</div>
+      <div id="first" class="hide" onclick=first()>先攻/後攻</div>
     </div>
+    <script src="bundle.js" type="module"></script>
   </body>
 </html>
