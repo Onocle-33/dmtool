@@ -1,8 +1,11 @@
-var dmt = (function (exports, app$1, analytics) {
+var dmt = (function (exports) {
   'use strict';
 
   // Import the functions you need from the SDKs you need
   // Import the functions you need from the SDKs you need
+  /*
+  import { initializeApp } from "firebase/app";
+  import { getAnalytics } from "firebase/analytics";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -19,8 +22,9 @@ var dmt = (function (exports, app$1, analytics) {
   };
 
   // Initialize Firebase
-  const app = app$1.initializeApp(firebaseConfig);
-  analytics.getAnalytics(app);
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  */
   const ent=[];
   const snd = new Audio("sound/剣で斬る6.mp3");
   const snd2 = new Audio("sound/重力魔法1.mp3");
@@ -430,4 +434,4 @@ var dmt = (function (exports, app$1, analytics) {
 
   return exports;
 
-})();
+})({});
