@@ -316,23 +316,49 @@ var dmt = (function (exports) {
         document.getElementById("first1").innerText = "";
         document.getElementById("first2").innerText = "";
     }
-
-    function inports() {
+    function inports(mode = "add") {
         let ps = document.getElementById("pass").value;
+        if (!ps.trim()) {
+            alert("インポートに失敗しました。\nテキストが入力されていません。");
+            return;
+        }
+
         const res1 = ps.split("$@");
+        const parsed = [];
+
+        // 先に全件をチェックし、不正なデータがあれば既存リストを消さずに中断する
         for (let i = 0; i < res1.length; i++) {
             let tb = res1[i].split(",");
-            if (tb[0] == false || tb[1] == false || tb.length <= 1) {
+            if (!tb[0] || !tb[1] || tb.length <= 1) {
                 alert("インポートに失敗しました。\nテキストが正常でない可能性があります。");
                 return;
             }
-            if (ent.length >= 1) {
-                ent.push(["$@" + tb[0], tb[1], "t"]);
-            } else {
-                ent.push([tb[0], tb[1], "t"]);
+            parsed.push([tb[0], tb[1], "t"]);
+        }
+
+        // 上書きモードかつ既存デッキがある場合は確認ダイアログを表示
+        if (mode === "overwrite" && ent.length > 0) {
+            const ok = window.confirm("既存のデッキリストを削除して上書きしますか？\nこの操作は取り消せません。");
+            if (!ok) {
+                return;
             }
         }
-        alert("インポートに成功しました。");
+
+        if (mode === "overwrite") {
+            ent.splice(0);
+        }
+
+        for (let i = 0; i < parsed.length; i++) {
+            const deckName = parsed[i][0];
+            const ownerName = parsed[i][1];
+            if (ent.length >= 1) {
+                ent.push(["$@" + deckName, ownerName, "t"]);
+            } else {
+                ent.push([deckName, ownerName, "t"]);
+            }
+        }
+
+        alert(mode === "overwrite" ? "上書きインポートに成功しました。" : "追加インポートに成功しました。");
         list();
         return;
     }
