@@ -550,3 +550,18 @@ function drawLogCanvas(chunk, startIdx, pageNum, totalPages, dateStr) {
 
     return canvas.toDataURL("image/png");
 };
+
+// HTMLのonclick / onchangeから呼び出す関数をグローバルに公開
+window.entry = entry;
+window.dld = dld;
+window.inports = inports;
+window.del = del;
+window.up = up;
+window.down = down;
+window.chk = chk;
+window.chg = chg;
+window.battle = battle;
+window.reset = reset;
+window.updateLogField = updateLogField;
+window.deleteLog = deleteLog;
+window.exportLogImages = exportLogImages;
