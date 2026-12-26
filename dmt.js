@@ -435,7 +435,7 @@ function escapeHtml(str) {
         .replace(/&/g, "&")
         .replace(/</g, "<")
         .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/"/g, "\"");
 }
 
 function renderLogs() {
